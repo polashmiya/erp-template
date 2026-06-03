@@ -48,6 +48,13 @@ export async function createProject({ projectName, apiBaseUrl, theme, packageMan
     '{{DEFAULT_THEME}}': theme,
   })
 
+  // Write .ibos.json — tracks installed modules and routes
+  await fs.writeJson(
+    path.join(targetDir, '.ibos.json'),
+    { cliVersion: '1.0.0', modules: [], features: {}, routes: [] },
+    { spaces: 2 }
+  )
+
   const installArgs = packageManager === 'yarn' ? [] : ['install']
   await execa(packageManager, installArgs, { cwd: targetDir })
 }

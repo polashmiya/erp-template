@@ -4,6 +4,7 @@ import { ProtectedRoute } from "@/auth/ProtectedRoute";
 import { ShellLayout } from "@/shell/ShellLayout";
 import { LoginPage } from "@/pages/LoginPage";
 import { modules } from "@/module-registry/registry";
+import { injectedRoutes } from "@/router/injected-routes";
 
 function ModuleLoadingFallback() {
   return (
@@ -45,6 +46,17 @@ export const router = createBrowserRouter([
         element: <Navigate to="/app" replace />,
       },
     ],
+  },
+  // Pathless layout route — CLI-injected features render here.
+  // Paths match the API's strTo values (e.g. /config/branch) exactly,
+  // still wrapped in ShellLayout + auth protection.
+  {
+    element: (
+      <ProtectedRoute>
+        <ShellLayout />
+      </ProtectedRoute>
+    ),
+    children: injectedRoutes,
   },
   {
     path: "*",

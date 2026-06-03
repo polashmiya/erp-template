@@ -1,0 +1,6 @@
+{
+  "name": "configuration",
+  "displayName": "Configuration",
+  "description": "System configuration module for managing branches, departments, and settings",
+  "features": ["branch"]
+}

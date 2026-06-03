@@ -1,0 +1,13 @@
+{
+  "name": "branch",
+  "displayName": "Branch Management",
+  "description": "Manage company branches — create, view, and edit branch information",
+  "targetPath": "src/modules/configuration/branch",
+  "routes": [
+    {
+      "path": "config/branch",
+      "component": "BranchList",
+      "importPath": "@/modules/configuration/branch/BranchList"
+    }
+  ]
+}
